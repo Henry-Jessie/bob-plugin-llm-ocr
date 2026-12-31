@@ -1,6 +1,6 @@
 {
   "identifier": "henry.llm.ocr",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "category": "ocr",
   "name": "LLM OCR",
   "summary": "LLM powered OCR",
@@ -13,31 +13,30 @@
     {
       "identifier": "apiKeys",
       "type": "text",
-      "title": "API KEY",
-      "desc": "可以用英文逗号分割多个 API KEY 以实现额度加倍及负载均衡",
+      "title": "API Key",
+      "desc": "同一服务商的多个 Key 用英文逗号分隔。",
       "textConfig": {
         "type": "secure",
         "height": "40",
-        "placeholderText": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        "placeholderText": "填写服务商提供的 API Key"
       }
     },
     {
       "identifier": "ocrMode",
       "type": "menu",
-      "title": "OCR模式",
-      "desc": "包含markdown和plaintext两种模式，markdown模式适用于识别表格、数学公式、代码等复杂内容，plaintext模式适用于识别纯文本内容，不同模式会调用不同的预设prompt，默认为markdown模式。自定义模式下会使用用户填写的系统指令和用户指令",
+      "title": "OCR 模式",
       "defaultValue": "markdown",
       "menuValues": [
         {
-          "title": "markdown",
+          "title": "Markdown",
           "value": "markdown"
         },
         {
-          "title": "plaintext",
+          "title": "纯文本",
           "value": "plaintext"
         },
         {
-          "title": "custom",
+          "title": "自定义指令",
           "value": "custom"
         }
       ]
@@ -45,15 +44,19 @@
     {
       "identifier": "visionModel",
       "type": "menu",
-      "title": "OCR模型",
-      "defaultValue": "gpt-4o-mini",
+      "title": "OCR 模型",
+      "defaultValue": "deepseek-flash",
       "menuValues": [
         {
-          "title": "gpt-4o-mini",
+          "title": "DeepSeek Flash",
+          "value": "deepseek-flash"
+        },
+        {
+          "title": "GPT-4o mini",
           "value": "gpt-4o-mini"
         },
         {
-          "title": "gpt-4o",
+          "title": "GPT-4o",
           "value": "gpt-4o"
         },
         {
@@ -65,8 +68,7 @@
     {
       "identifier": "thinkingMode",
       "type": "menu",
-      "title": "思考模式",
-      "desc": "控制兼容服务商的 thinking 参数。默认模式不发送该字段，交给服务商决定；开启或关闭时会分别发送 {\"thinking\":{\"type\":\"enabled\"}} 或 {\"thinking\":{\"type\":\"disabled\"}}。",
+      "title": "推理强度",
       "defaultValue": "default",
       "menuValues": [
         {
@@ -74,12 +76,28 @@
           "value": "default"
         },
         {
-          "title": "开启思考",
-          "value": "enabled"
+          "title": "关闭",
+          "value": "disabled"
         },
         {
-          "title": "关闭思考",
-          "value": "disabled"
+          "title": "low",
+          "value": "low"
+        },
+        {
+          "title": "medium",
+          "value": "medium"
+        },
+        {
+          "title": "high",
+          "value": "high"
+        },
+        {
+          "title": "xhigh",
+          "value": "xhigh"
+        },
+        {
+          "title": "max",
+          "value": "max"
         }
       ]
     },
@@ -87,72 +105,67 @@
       "identifier": "custom_model_name",
       "type": "text",
       "title": "自定义模型名",
-      "desc": "大模型平台提供的模型",
       "textConfig": {
         "type": "visible",
-        "placeholderText": "custom-model-name"
+        "placeholderText": "服务商提供的模型 ID"
       }
     },
     {
       "identifier": "apiUrl",
       "type": "text",
-      "title": "自定义 API Base URL",
-      "desc": "如果您需要使用其它OpenAI API兼容平台，可在这里修改为对应平台的地址",
+      "title": "Base URL",
+      "desc": "自定义模型必填。预设模型留空时使用官方地址。",
       "textConfig": {
         "type": "visible",
-        "placeholderText": "https://api.openai.com"
+        "placeholderText": "https://api.example.com"
       }
     },
     {
       "identifier": "apiUrlPath",
       "type": "text",
-      "title": "自定义 API URL Path",
-      "desc": "发送请求的Path",
+      "title": "接口路径",
       "textConfig": {
         "type": "visible",
-        "placeholderText": "/v1/chat/completions"
+        "placeholderText": "选填，如 /v1/chat/completions"
       }
     },
     {
       "identifier": "temperature",
       "type": "text",
       "title": "温度",
-      "desc": "可选项。温度值越高，生成的文本越随机。默认值为 0.7（0~2）。",
       "textConfig": {
         "type": "visible",
-        "placeholderText": "0.7"
+        "placeholderText": "0 到 2，留空使用模型默认值"
       }
     },
     {
       "identifier": "max_tokens",
       "type": "text",
-      "title": "最大输出token数",
-      "desc": "用于限制模型返回的token数，默认值为 4096",
+      "title": "最大输出 Token 数",
       "textConfig": {
         "type": "visible",
-        "placeholderText": "4096"
+        "placeholderText": "留空或填 0 使用模型默认值"
       }
     },
     {
       "identifier": "ocrSystemPrompt",
       "type": "text",
-      "title": "OCR系统指令",
-      "desc": "可选项。自定义系统指令。",
+      "title": "系统指令",
+      "desc": "选择「自定义指令」时，系统指令和用户指令至少填一项。",
       "textConfig": {
         "type": "visible",
         "height": "100",
-        "placeholderText": "You are a helpful assistant that can accurately extract and convert content from images into clean Markdown format."
+        "placeholderText": "示例：保留原文语言。"
       }
     },
     {
       "identifier": "ocrUserPrompt",
       "type": "text",
-      "title": "OCR用户指令",
-      "desc": "可选项。自定义用户指令。",
+      "title": "用户指令",
       "textConfig": {
         "type": "visible",
         "height": "100",
-        "placeholderText": "Accurately extract all content from the image including:\n- Text (preserve original languages)\n- Mathematical equations (convert to LaTeX)\n- Tables (format as Markdown tables)\n- Document structure (use headings and sections)\n\nConvert everything to clean Markdown format while:\n1. Maintaining original language(s) and layout\n2. Preserving exact numerical values and symbols\n3. Using $$ LaTeX $$ for equations\n4. Creating Markdown tables for tabular data\n5. Never adding interpretations or explanations"
+        "placeholderText": "示例：将表格转录为 CSV。"
       }
     }
   ]

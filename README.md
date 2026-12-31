@@ -27,8 +27,8 @@ LLM OCR Bob 插件是一款新一代智能 OCR 工具，它突破了传统 OCR �
 
 1. 安装 [Bob](https://bobtranslate.com/guide/#%E5%AE%89%E8%A3%85) (版本 >= 1.8.0)
 2. 下载插件: [llm-ocr.bobplugin](https://github.com/Henry-Jessie/bob-plugin-llm-ocr/releases/latest)
-3. 获取 [OpenAI API Key](https://platform.openai.com/api-keys)（或其它兼容OPENAI API格式的平台API KEY）
-4. 在插件配置中填入API KEY（支持多个KEY自动负载均衡）
+3. 获取 [DeepSeek API Key](https://platform.deepseek.com/api_keys)，或准备所选服务商的 API Key。
+4. 在插件配置中填写对应的 API Key。同一服务商的多个 Key 可用英文逗号分隔。
 
 ## 核心功能
 
@@ -40,25 +40,22 @@ LLM OCR Bob 插件是一款新一代智能 OCR 工具，它突破了传统 OCR �
 | Custom     | 特殊格式需求             | 自由定义输出结构             |
 
 
-### 模型选择
+### 模型与接口配置
 
--   **GPT-4o Mini：**  性价比最优。
--   **GPT-4o：**  高精度识别。
--   **自定义模型：**  兼容 OpenAI 格式的其他大模型 API。
+默认使用 [DeepSeek Flash](https://api-docs.deepseek.com/zh-cn/guides/vision/)（`deepseek-flash`）。使用官方服务只需填写 DeepSeek API Key，默认请求地址为 `https://api.deepseek.com/chat/completions`。GPT 预设默认连接 OpenAI。
 
-### 模型推荐
+接入其他支持图片输入的 Chat Completions 兼容服务时，选择「自定义模型」。**模型名和 Base URL 必填**，接口路径默认为 `/v1/chat/completions`。
 
--   **强烈推荐使用 Gemini-2.0-Flash-Exp 自定义模型，其识别效果媲美 GPT-4o，同时提供每天 1500 次的免费额度。**
+例如，使用 Gemini 时，Base URL 填 `https://generativelanguage.googleapis.com`，接口路径填 `/v1beta/openai/chat/completions`。
 
-**如何配置 Gemini-2.0-Flash-Exp 自定义模型：**
-
-1. **获取 API Key：**  访问 [Google AI Studio](https://aistudio.google.com/) 获取 API Key。
-2. **配置插件：**  在 Bob 插件配置中选择"自定义模型"，并输入以下信息：
-    -   **模型名称：**  `gemini-2.0-flash-exp`
-    -   **Base URL：**  `https://generativelanguage.googleapis.com`
-    -   **Path：**  `/v1beta/openai/chat/completions`
+- 推理强度选「默认」时由模型决定，选「关闭」时发送 `thinking.type = disabled`。其余五档按所选值发送 `reasoning_effort`，实际支持的档位取决于模型。
+- 温度和最大输出 Token 数留空时使用模型默认值。温度填 `0` 会发送该值，最大输出 Token 数填 `0` 等同于留空。
+- OCR 模式选择「自定义指令」时，系统指令和用户指令至少填写一项。插件保留模型返回的缩进、换行和标记。
+- Bob 1.20 及以上将整段识别结果作为一个文本块接收。插件不提供文字坐标，不支持原图翻译。
 
 ## 开发指南
+
+在仓库根目录运行 `node --test` 即可执行离线测试，无需 API Key。
 
 如果需要开发自己的 OCR 插件，可以参考以下步骤：
 

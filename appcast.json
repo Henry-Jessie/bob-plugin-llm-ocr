@@ -2,6 +2,13 @@
   "identifier": "henry.llm.ocr",
   "versions": [
     {
+      "version": "1.1.0",
+      "desc": "新增 DeepSeek Flash 预设和七档推理强度，改善 Bob 1.20 及以上版本的表格与代码换行。自定义模型需填写 Base URL。",
+      "sha256": "a1935c75ca69c6a17b6048dbabdd569f7b6a2313dbe3dc354c11bb55edce2a0b",
+      "url": "https://github.com/Henry-Jessie/bob-plugin-llm-ocr/releases/download/v1.1.0/llm-ocr-1.1.0.bobplugin",
+      "minBobVersion": "1.8.0"
+    },
+    {
       "version": "1.0.0",
       "desc": "feat: add thinking mode control and config validation",
       "sha256": "4e660a730fdf31083922e606e47a58f496ed2f8dca317f42b2022b3922ebc8e8",

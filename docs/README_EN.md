@@ -23,8 +23,8 @@ Traditional OCR plugins (such as Baidu OCR) have the following limitations:
 
 1. Install [Bob](https://bobtranslate.com/guide/#%E5%AE%89%E8%A3%85) (version >= 1.8.0).
 2. Download the plugin: [llm-ocr.bobplugin](https://github.com/Henry-Jessie/bob-plugin-llm-ocr/releases/latest).
-3. Obtain an [OpenAI API Key](https://platform.openai.com/api-keys) or a [Google AI Studio API Key](https://aistudio.google.com/app/apikey).
-4. Enter the API KEY in the plugin configuration (supports multiple KEYs for automatic load balancing).
+3. Obtain a [DeepSeek API key](https://platform.deepseek.com/api_keys) or a key from your chosen provider.
+4. Enter the provider's API key in the plugin settings. Separate multiple keys from the same provider with commas.
 
 ## Core Functionality
 
@@ -36,25 +36,22 @@ Traditional OCR plugins (such as Baidu OCR) have the following limitations:
 | Plaintext   | Letters/Contracts/Ancient texts           | Plain text that preserves the original layout         |
 | Custom      | Special format requirements             | Freely defined output structure             |
 
-### Model Selection
+### Model and API Settings
 
--   **GPT-4o Mini:** Most cost-effective.
--   **GPT-4o:** High-precision recognition.
--   **Custom Model:** Compatible with other large model APIs that support the OpenAI format.
+The default model is [DeepSeek Flash](https://api-docs.deepseek.com/guides/vision/) (`deepseek-flash`). Enter a DeepSeek API key to use `https://api.deepseek.com/chat/completions`. GPT presets connect to OpenAI by default.
 
-### Model Recommendation
+For other Chat Completions services that accept images, select **Custom Model**. Both the **model ID and base URL** are required. The path defaults to `/v1/chat/completions`.
 
--   **Highly recommend using the Gemini-2.0-Flash-Exp custom model, which provides recognition performance comparable to GPT-4o and offers a free quota of 1500 requests per day.**
+For example, Gemini's OpenAI-compatible endpoint uses `https://generativelanguage.googleapis.com` as the base URL and `/v1beta/openai/chat/completions` as the path.
 
-**How to configure the Gemini-2.0-Flash-Exp custom model:**
-
-1. **Obtain API Key:** Visit [Google AI Studio](https://aistudio.google.com/) to obtain an API Key.
-2. **Configure the plugin:** Select "Custom Model" in the Bob plugin configuration and enter the following information:
-    -   **Model Name:** `gemini-2.0-flash-exp`
-    -   **Base URL:** `https://generativelanguage.googleapis.com`
-    -   **Path:** `/v1beta/openai/chat/completions`
+- Reasoning effort defaults to the model's own settings. **Off** sends `thinking.type = disabled`. The five levels send the selected value as `reasoning_effort`. Supported levels depend on the model.
+- Leave temperature and maximum output tokens blank to use model defaults. The plugin sends a temperature of `0` as entered. A token limit of `0` uses the default limit.
+- Custom OCR instructions require a system prompt, a user prompt, or both. The plugin preserves indentation, line breaks, and markup in the model output.
+- Bob 1.20 and later receive the entire transcription as one text block. The plugin does not provide text coordinates or support in-place image translation.
 
 ## Development Guide
+
+Run `node --test` from the repository root to run the offline tests without an API key.
 
 If you need to develop your own OCR plugin, you can refer to the following steps:
 
